@@ -1,0 +1,87 @@
+[project]
+name = "docintel-backend"
+version = "0.1.0"
+description = "Document Intelligence for fund documents — FastAPI backend"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.8",
+    "pydantic-settings>=2.4",
+    "sqlalchemy[asyncio]>=2.0.30",
+    "asyncpg>=0.29",
+    "psycopg[binary,pool]>=3.2",
+    "alembic>=1.13",
+    "pgvector>=0.3",
+    "dependency-injector>=4.42",
+    "procrastinate>=2.13",
+    "openai>=1.66",
+    "httpx>=0.27",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "yfinance>=1.4",
+    "sqlglot>=25.0",
+    "rapidfuzz>=3.9",
+    "pypdf>=4.2",
+    "structlog>=24.1",
+    "cryptography>=43.0",
+    "sse-starlette>=2.1",
+    "python-multipart>=0.0.9",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "pytest-cov>=5.0",
+    "respx>=0.21",
+    "hypothesis>=6.100",
+    "ruff>=0.5",
+    "mypy>=1.10",
+    "greenlet>=3.0",
+]
+tools = [
+    "empyrical-reloaded>=0.5.11",
+    # empyrical-reloaded 0.5.x imports pytz unconditionally but doesn't declare it;
+    # pandas 3.x no longer pulls pytz in — declare it here so the oracle imports.
+    "pytz>=2024.1",
+]
+docs = [
+    "mkdocs-material>=9.5,<10",
+    "mkdocs-swagger-ui-tag>=0.6.10",
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC", "T20"]  # T20 bans print()
+ignore = ["B008"]  # FastAPI Depends in defaults
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+ignore_missing_imports = true
+exclude = ["alembic/"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
+testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["app/domain", "app/features"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 100
+exclude_lines = ["pragma: no cover", "if TYPE_CHECKING:", "raise NotImplementedError"]

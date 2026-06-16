@@ -1,0 +1,102 @@
+site_name: AC · Document Intelligence
+site_description: >-
+  Turn a folder of messy fund documents into structured, verifiable data —
+  every extracted number one click from the sentence it came from.
+docs_dir: docs
+site_dir: site
+# The design specs + implementation plans (docs/superpowers/) are kept local only —
+# gitignored and not published. Exclude them from the build so strict mode passes.
+exclude_docs: |
+  superpowers/
+repo_url: ""
+theme:
+  name: material
+  palette:
+    - scheme: default
+      primary: custom
+      accent: custom
+      toggle: { icon: material/brightness-7, name: Dark mode }
+    - scheme: slate
+      primary: custom
+      accent: custom
+      toggle: { icon: material/brightness-4, name: Light mode }
+  features:
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - content.code.copy
+    - search.suggest
+extra_css:
+  - stylesheets/brand.css
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+plugins:
+  - search
+  - swagger-ui-tag
+nav:
+  - Home: index.md
+  - Architecture:
+      - Overview: architecture/00-shared-stack.md
+      - Document Intelligence (Option A): architecture/option-a-document-intelligence.md
+      - Code architecture: architecture/code-architecture.md
+      - Agent memory design: architecture/agent-memory-design.md
+      - Memo Builder (Option B): architecture/option-b-memo-builder.md
+      - ERD (design-time, historical): architecture/option-a-erd.md
+      - Review log: architecture/backend-review-log.md
+  - Diagrams:
+      - Overview: diagrams/index.md
+      - System: diagrams/system.md
+      - ERD (current schema): diagrams/erd.md
+      - Classes (ORM & services): diagrams/classes.md
+      - Sequences (pipeline & ask): diagrams/sequences.md
+      - Folder structure: diagrams/folder-structure.md
+  - Key decisions: decisions.md
+  - Implementation:
+      - Backend: implementation/backend.md
+      - Frontend: implementation/frontend.md
+      - API reference: reference/api.md
+      - Screenshots: implementation/screenshots.md
+  - Research:
+      - Overview: research/index.md
+      - Allocator domain primer: research/01-allocator-domain-primer.md
+      - LLM document extraction: research/02-document-extraction.md
+      - Google Drive integration: research/03-google-drive-integration.md
+      - Fund performance metrics: research/04-quant-metrics.md
+      - Free market data APIs: research/05-market-data-apis.md
+      - Grounded generation & citations: research/06-grounded-generation.md
+      - Synthetic document generation: research/07-synthetic-document-generation.md
+      - Next.js background work & streaming: research/08-nextjs-vercel-background-jobs.md
+      - Text-to-SQL agent engineering: research/09-text-to-sql-agents.md
+      - PDF viewing & quote highlighting: research/10-pdf-viewer-provenance-ux.md
+      - Returns-grid extraction accuracy: research/11-table-extraction-accuracy.md
+      - Google OAuth implementation: research/12-google-oauth-implementation.md
+      - Competitive landscape: research/13-competitive-landscape.md
+      - Fund-name entity resolution: research/14-entity-resolution.md
+      - Real IC memos: research/15-real-ic-memos.md
+      - Manager scoring & liquidity: research/16-scoring-methodologies.md
+      - CSV ingestion UX & charts: research/17-csv-ingestion-and-charts.md
+      - OpenAI API surface: research/18-openai-api-surface.md
+      - Agent memory research:
+          - Overview: research/memory/README.md
+          - 1 · Taxonomy & cognitive architectures: research/memory/01-memory-taxonomy-cognitive-architectures.md
+          - 2 · Production memory algorithms: research/memory/02-production-memory-algorithms.md
+          - 3 · Temporal & graph memory (finance): research/memory/03-temporal-graph-memory-finance.md
+          - 4 · Procedural / self-improving memory: research/memory/04-procedural-self-improving-memory.md
+          - 5 · Evaluation, governance & privacy: research/memory/05-evaluation-governance-privacy.md
+  - Runbooks:
+      - Going live (API keys): runbooks/going-live.md
+      - Local development: runbooks/local-dev.md
+      - Google Drive setup: runbooks/google-drive-setup.md
+  - Changelog: changelog.md

@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+tests
+playwright-report
+test-results
+*.png
+.env.local
+npm-debug.log*

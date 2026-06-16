@@ -1,0 +1,39 @@
+/* AC · Document Intelligence — brand palette for Material.
+   Forest + gold tokens lifted verbatim from frontend/src/app/globals.css
+   (the heritage brand palette, LOCKED). */
+
+:root {
+  --ac-forest: #0f2319;  /* deepest brand green */
+  --ac-aston:  #194e3b;  /* mid green */
+  --ac-gold:   #e0a920;  /* signature gold */
+  --ac-golddk: #b07d0a;  /* gold, darkened for text contrast */
+  --ac-linen:  #eeece4;  /* hairline / soft surface */
+  --ac-paper:  #f7f6f1;  /* warm canvas */
+  --ac-clay:   #a8462f;  /* accent / alerts */
+}
+
+/* Light scheme — forest primary, gold accent. */
+[data-md-color-scheme="default"] {
+  --md-primary-fg-color:        var(--ac-forest);
+  --md-primary-fg-color--light: var(--ac-aston);
+  --md-primary-fg-color--dark:  var(--ac-forest);
+  --md-accent-fg-color:         var(--ac-golddk);
+  --md-typeset-a-color:         var(--ac-aston);
+}
+
+/* Dark (slate) scheme — keep forest header, brighten the gold for contrast. */
+[data-md-color-scheme="slate"] {
+  --md-primary-fg-color:        var(--ac-aston);
+  --md-primary-fg-color--light: var(--ac-aston);
+  --md-primary-fg-color--dark:  var(--ac-forest);
+  --md-accent-fg-color:         var(--ac-gold);
+  --md-typeset-a-color:         var(--ac-gold);
+}
+
+/* Warm the light canvas a touch toward the product's paper tone. */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #ffffff;
+}
+
+/* Gold underline on hovered/active nav + links, echoing the app's accent. */
+.md-typeset a:hover { text-decoration-color: var(--ac-gold); }

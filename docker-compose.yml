@@ -1,0 +1,63 @@
+services:
+  db:
+    image: timescale/timescaledb-ha:pg17
+    environment:
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: docintel
+    ports:
+      - "${DB_PORT:-5433}:5432"
+    volumes:
+      - dbdata:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d docintel"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  api:
+    build: { context: ./backend }
+    command: api
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/docintel
+      QUEUE_DATABASE_URL: postgresql://postgres:postgres@db:5432/docintel
+      WEB_ORIGIN: ${WEB_ORIGIN:-http://localhost:3000}
+    ports:
+      - "${API_PORT:-8000}:8000"
+    volumes:
+      - blobdata:/data
+    depends_on:
+      db: { condition: service_healthy }
+
+  worker:
+    build: { context: ./backend }
+    command: worker
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://postgres:postgres@db:5432/docintel
+      QUEUE_DATABASE_URL: postgresql://postgres:postgres@db:5432/docintel
+    volumes:
+      - blobdata:/data
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Next.js web app. NEXT_PUBLIC_API_BASE is baked at build time (the browser calls it),
+  # so it must be the host-reachable API URL — default :8000, override via API_BASE.
+  web:
+    build:
+      context: ./frontend
+      args:
+        NEXT_PUBLIC_API_BASE: ${API_BASE:-http://localhost:8000}
+    ports:
+      - "${WEB_PORT:-3000}:3000"
+    depends_on:
+      - api
+
+# Host ports are parametrized so the stack runs alongside other local projects:
+#   docker compose up --build                       # defaults :8000 / :3000 / :5433
+#   API_PORT=8010 WEB_PORT=3001 \
+#     WEB_ORIGIN=http://localhost:3001 \
+#     API_BASE=http://localhost:8010 docker compose up --build   # alternate host ports
+volumes:
+  dbdata:
+  blobdata:

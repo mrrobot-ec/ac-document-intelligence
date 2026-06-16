@@ -1,0 +1,28 @@
+# CSV Ingestion UX, Validation Reports & Charts (June 2026)
+
+> **Why this matters (Option B, ingest + dashboard):** library picks and the UX patterns that make the importer feel product-grade — plus a differentiator the prior art lacks (fix-applied transparency).
+
+## Key Takeaways — concrete picks
+
+- **CSV parsing: Papa Parse** (browser-first streaming standard, ~6.8kB gz, fastest in benchmarks, worker support). `uDSV` is 2-5× faster with type inference but no BOM handling, no locale commas, and `new Function()` (CSP issues) — not worth it here. Excel artifacts (`="0123"` wrappers, stripped leading zeros, thousand separators, decimal commas) are a **post-parse normalization pass** — no parser handles them.
+- **Dates: ordered `date-fns` parse-attempt list** (ISO → `yyyy-MM-dd` → `MM/dd/yyyy` → `dd/MM/yyyy` → ...), and resolve **MM/DD vs DD/MM at the COLUMN level**: scan all values — any first-position number >12 proves the format; if the whole column is ambiguous, ask the user with two sample interpretations. `chrono-node` (v2.9.1, May 2026) handles locale via `chrono.en` vs `chrono.en_GB` but is built for natural language — overkill for tabular columns.
+- **Percent vs decimal vs bps: column-level magnitude test, then confirm.** `max(abs) ≤ ~1.5` → decimal; p95 in 1–60 → percent; hundreds+ → basis points; header text (`%`, `bps`) as tiebreaker. Irreducibly ambiguous near the boundary (0.8%/month) → **infer + show the guess rendered both ways + let the user flip** (the Dromo/OneSchema "AI suggests, user confirms" pattern).
+- **Mapping UI pattern source: `react-spreadsheet-import`** (UgnisSoftware, v4.7.1 Aug 2024, MIT) — the 5-step flow (upload → sheet → header row → column match → validation grid with row numbers + info/warning/error severities) IS the Flatfile-category pattern. **`importcsv`** is the open-source prior art for LLM header mapping (sends column names + samples to an LLM, fuzzy fallback) — ours does the same with Haiku.
+- **Validation-report UX**: severity tiers from dbt (`critical` blocks / `error` notifies / `warn` passes), Great Expectations' "Failures Only" filter, per-cell flags at exact row+column with inline edit, partial-import/"proceed anyway" affordance separating blocking from non-blocking. **Gap in all prior art = fix-applied transparency** — a visible per-rule changelog ("converted 24 values from % to decimal", "parsed 1,203 dates as MM/DD") is our differentiator and matches the audit-trail thesis.
+- **Charts: Recharts v3 for line + drawdown area; ECharts ONLY for the year×month returns heatmap.** ECharts is the one mainstream lib with a native calendar/matrix heatmap (`calendar` + `heatmap` series + `visualMap` — config from standard usage, docs are JS-rendered/unfetchable); Recharts/Tremor have none. Tremor (Recharts-based, Tailwind) = most "institutional with least effort" if we want the styled wrapper. Two libs for one heatmap is an acceptable tradeoff.
+- **Memo export: `@react-pdf/renderer`** (~860k weekly downloads) — purpose-built memo layout, no headless browser; or `react-to-print` (~1.5M/wk) if the memo should be a pixel copy of the on-screen component. Markdown export is a trivial string emit from the same memo model. Skip Playwright print (heaviest) — unless we reuse it from Option A's doc generator anyway.
+
+## Sources
+
+- [Papa Parse](https://github.com/mholt/PapaParse) / [LeanyLabs CSV parser benchmarks](https://leanylabs.com/blog/js-csv-parsers-benchmarks/) — fastest browser parser; fast-csv slowest.
+- [uDSV](https://github.com/leeoniya/uDSV) — v0.7.3 (Jul 2025), 2-5× faster, typed, BOM/CSP/locale caveats.
+- [date-fns format/parse docs](https://date-fns.org/docs/format) — sequential parse-attempt behavior. [chrono-node](https://github.com/wanasit/chrono) — v2.9.1 (May 2026), locale-based disambiguation, strict mode.
+- [react-spreadsheet-import](https://github.com/UgnisSoftware/react-spreadsheet-import) — v4.7.1, MIT; the 5-step importer flow + validation grid.
+- [importcsv](https://github.com/importcsv/importcsv) — open-source LLM column mapping (OpenAI + cache, fuzzy local fallback; AGPL backend).
+- [OneSchema — building a CSV uploader](https://www.oneschema.co/blog/building-a-csv-uploader) — mapping pane requirements, partial-import decision.
+- [Dromo — common data import errors](https://dromo.io/blog/common-data-import-errors-and-how-to-fix-them) — error taxonomy (dates, decimals, Excel artifacts), critical-vs-noncritical, in-context flagging; notes absence of auto-fix transparency conventions.
+- [dbt severity tiers (Datadog)](https://www.datadoghq.com/blog/dbt-data-quality-testing/) / [dbt-expectations (Metaplane)](https://www.metaplane.dev/blog/dbt-expectations) / [Great Expectations](https://greatexpectations.io/) — severity model + Data Docs "Failures Only."
+- [Recharts v3 vs Tremor vs Nivo (pkgpulse, Mar 2026)](https://www.pkgpulse.com/guides/recharts-v3-vs-tremor-vs-nivo-react-charting-2026) — Recharts v3 TS rewrite (Dec 2024); Tremor least-effort polish; only Nivo/ECharts do heatmaps.
+- [Querio — top React chart libraries](https://querio.ai/articles/top-react-chart-libraries-data-visualization) — ECharts native calendar heatmap; visx tradeoffs.
+- [@react-pdf/renderer](https://react-pdf.org/) / [npm-compare](https://npm-compare.com/@react-pdf/renderer,react-pdf) / [react-to-print vs react-to-pdf (npmtrends)](https://npmtrends.com/react-to-pdf-vs-react-to-print) — export options.
+- [Returns distribution (TowardsDataScience)](https://towardsdatascience.com/are-stock-returns-normally-distributed-e0388d71267e/) — returns cluster ±2% (basis for the magnitude test).

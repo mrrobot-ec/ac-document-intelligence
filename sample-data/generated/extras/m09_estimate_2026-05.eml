@@ -1,0 +1,25 @@
+From: Investor Relations <ir@pelhamassetm.example>
+To: operations@allocator.example
+Subject: Pelham Opportunities Offshore Fund — May 2026 Performance Estimate
+Date: Thu, 28 May 2026 16:05:00 GMT
+Message-ID: <est-m09-2026-05@pelhamassetm.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Estimated May 2026 net performance for Pelham Opportunities Offshore Fund (Class A, EUR):
+
+MTD: 8.08%
+YTD: 10.19%
+
+Estimates are unaudited and subject to revision upon final administrator NAV.
+
+Investor Relations
+Pelham Asset Management Ltd
+--b1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Estimated <b>May 2026</b> net performance for <b>Pelham Opportunities Offshore Fund</b> (Class A, EUR):</p><table border="0" cellpadding="4"><tr><td>MTD</td><td><b>8.08%</b></td></tr><tr><td>YTD</td><td><b>10.19%</b></td></tr></table><p style="color:#888;font-size:11px">Estimates are unaudited and subject to revision upon final administrator NAV.</p><p>Investor Relations<br>Pelham Asset Management Ltd</p></body></html>
+--b1--

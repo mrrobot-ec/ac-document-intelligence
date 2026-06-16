@@ -1,0 +1,52 @@
+PROPRIETARY SOFTWARE LICENSE — ALL RIGHTS RESERVED
+
+Copyright (c) 2026 Andres Campoverde. All rights reserved.
+
+This repository and all of its contents — source code, documentation, designs,
+diagrams, research, sample data, and any other materials (collectively, the
+"Software") — are the proprietary and confidential work of Andres Campoverde
+(the "Author").
+
+NO LICENSE OR RIGHT IS GRANTED to any person or entity. Every right in and to
+the Software is reserved by the Author.
+
+1. PROHIBITED WITHOUT WRITTEN PERMISSION.
+   No person or entity may — in whole or in part — use, copy, reproduce,
+   modify, adapt, translate, merge, publish, distribute, disclose, sublicense,
+   sell, rent, lease, deploy, host, operate as a service, train models on,
+   benchmark, or create derivative works from the Software, for any purpose
+   whether commercial or non-commercial, without the prior express written
+   permission of the Author.
+
+2. NO TRANSFER OF OWNERSHIP.
+   Nothing in this license transfers any title, copyright, patent, trademark,
+   or other intellectual-property right in the Software. The Author retains all
+   such rights at all times.
+
+3. CONFIDENTIALITY.
+   The Software — including its architecture, designs, prompts, and research —
+   is confidential. No person or entity may disclose it to any third party
+   without the prior express written permission of the Author, and must protect
+   it with at least reasonable care.
+
+4. NO WARRANTY.
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+   FITNESS FOR A PARTICULAR PURPOSE, AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+   AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN
+   ACTION OF CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN
+   CONNECTION WITH THE SOFTWARE OR ITS USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+5. THIRD-PARTY COMPONENTS.
+   The Software depends on third-party open-source packages that remain
+   governed by their own respective licenses. This license applies only to the
+   Author's original work in this repository and does not alter, restrict, or
+   supersede the licenses of those third-party components.
+
+6. TERMINATION.
+   Any use of the Software in breach of this license terminates any permission
+   the Author may have granted automatically and immediately, without limiting
+   any other remedy available to the Author.
+
+For permission requests, contact:
+    Andres Campoverde — andrescamp_ac@hotmail.com

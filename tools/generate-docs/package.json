@@ -1,0 +1,14 @@
+{
+  "name": "generate-docs",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "generate": "node generate.mjs",
+    "verify": "node verify.mjs"
+  },
+  "dependencies": {
+    "pdf-parse": "1.1.1",
+    "playwright": "^1.50.0",
+    "seedrandom": "^3.0.5"
+  }
+}

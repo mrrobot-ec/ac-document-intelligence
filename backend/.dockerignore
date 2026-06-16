@@ -1,0 +1,41 @@
+# Keep the build context lean. The Dockerfile copies exactly: pyproject.toml, uv.lock,
+# app/, alembic/, alembic.ini, entrypoint.sh — everything else is noise or local-only.
+
+# Virtualenvs / build outputs
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# Tests are not needed in the runtime image
+tests/
+
+# Local env / secrets (compose injects env at runtime)
+.env
+.env.*
+!.env.example
+
+# Tooling / editor / OS noise
+.git/
+.gitignore
+.github/
+.dockerignore
+Dockerfile
+Makefile
+README.md
+*.md
+.DS_Store
+.idea/
+.vscode/

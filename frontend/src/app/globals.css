@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+/* ── Heritage brand palette (LOCKED) ──────────────────────────── */
+:root {
+  --forest: #0f2319;
+  --aston: #194e3b;
+  --gold: #e0a920;
+  --golddk: #b07d0a;
+  --linen: #eeece4;
+  --beige: #c9b69a;
+  --lime: #dff9ba;
+  --clay: #a8462f;
+  --grey: #404040;
+  --canvas: #ffffff;
+  --paper: #f7f6f1;
+
+  --bg: var(--paper);
+  --fg: var(--grey);
+  --hairline: var(--linen);
+  --radius: 8px;
+}
+
+/* Expose tokens + next/font families to Tailwind v4 utilities. */
+@theme inline {
+  --color-forest: var(--forest);
+  --color-aston: var(--aston);
+  --color-gold: var(--gold);
+  --color-golddk: var(--golddk);
+  --color-linen: var(--linen);
+  --color-beige: var(--beige);
+  --color-lime: var(--lime);
+  --color-clay: var(--clay);
+  --color-grey: var(--grey);
+  --color-canvas: var(--canvas);
+  --color-paper: var(--paper);
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-fraunces), Georgia, "Times New Roman", serif;
+  --font-mono: var(--font-spline), ui-monospace, "SFMono-Regular", monospace;
+}
+
+html, body { height: 100%; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* Visually hidden but available to assistive tech (a11y). */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: color-mix(in srgb, var(--grey) 62%, transparent);
+}
+
+.header-wash {
+  background-image: radial-gradient(120% 200% at 94% -60%, rgba(224, 169, 32, 0.12), transparent 60%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lift { transition: transform 120ms ease, box-shadow 120ms ease; }
+  .lift:hover { transform: translateY(-2px); }
+}
+
+@keyframes drawer-in { from { transform: translateX(18px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+@keyframes overlay-in { from { opacity: 0; } to { opacity: 1; } }

@@ -1,0 +1,49 @@
+# ── Secrets / local env ───────────────────────────────────────────────
+.env
+.env.local
+*.local
+
+# ── Python (backend) ──────────────────────────────────────────────────
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+backend/data/
+
+# ── Node / Next (any package) ─────────────────────────────────────────
+node_modules/
+.next/
+out/
+.turbo/
+next-env.d.ts
+
+# ── Test / e2e artifacts (screenshots are curated into docs/screenshots) ──
+frontend/test-results/
+frontend/playwright-report/
+frontend/tests/e2e/*.png
+
+# ── Build / runtime data volumes ──────────────────────────────────────
+/data/
+
+# ── MkDocs build output ───────────────────────────────────────────────
+site/
+
+# ── Redundant generated bundle (the unpacked corpus is kept) ──────────
+sample-data/generated-docs.zip
+
+# ── Brainstorm visual-companion scratch ───────────────────────────────
+.superpowers/
+
+# ── Design specs & implementation plans from the build process ────────
+# Kept locally for reference; never uploaded to GitHub or published in the docs site.
+docs/superpowers/
+
+# ── OS / editor ───────────────────────────────────────────────────────
+.DS_Store
+*.log
+.idea/
+.vscode/

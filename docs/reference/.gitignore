@@ -1,0 +1,3 @@
+# Copied artifact: `make docs-build` / `make docs-serve` copy backend/openapi.json here
+# before building so Swagger UI can serve the live spec. Not source-controlled.
+openapi.json

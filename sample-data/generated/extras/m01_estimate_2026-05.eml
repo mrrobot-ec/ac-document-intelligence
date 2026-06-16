@@ -1,0 +1,25 @@
+From: Investor Relations <ir@atlascapital.example>
+To: operations@allocator.example
+Subject: Atlas Global Opportunities Fund Ltd — May 2026 Performance Estimate
+Date: Thu, 28 May 2026 16:05:00 GMT
+Message-ID: <est-m01-2026-05@atlascapital.example>
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="b1"
+
+--b1
+Content-Type: text/plain; charset=utf-8
+
+Estimated May 2026 net performance for Atlas Global Opportunities Fund Ltd (Class A, USD):
+
+MTD: 4.64%
+YTD: 6.92%
+
+Estimates are unaudited and subject to revision upon final administrator NAV.
+
+Investor Relations
+Atlas Capital Management LP
+--b1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Estimated <b>May 2026</b> net performance for <b>Atlas Global Opportunities Fund Ltd</b> (Class A, USD):</p><table border="0" cellpadding="4"><tr><td>MTD</td><td><b>4.64%</b></td></tr><tr><td>YTD</td><td><b>6.92%</b></td></tr></table><p style="color:#888;font-size:11px">Estimates are unaudited and subject to revision upon final administrator NAV.</p><p>Investor Relations<br>Atlas Capital Management LP</p></body></html>
+--b1--
