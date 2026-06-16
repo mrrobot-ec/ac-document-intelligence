@@ -2,13 +2,15 @@ site_name: AC · Document Intelligence
 site_description: >-
   Turn a folder of messy fund documents into structured, verifiable data —
   every extracted number one click from the sentence it came from.
+site_url: https://mrrobot-ec.github.io/ac-document-intelligence/
 docs_dir: docs
 site_dir: site
 # The design specs + implementation plans (docs/superpowers/) are kept local only —
 # gitignored and not published. Exclude them from the build so strict mode passes.
 exclude_docs: |
   superpowers/
-repo_url: ""
+repo_url: https://github.com/mrrobot-ec/ac-document-intelligence
+repo_name: mrrobot-ec/ac-document-intelligence
 theme:
   name: material
   palette:

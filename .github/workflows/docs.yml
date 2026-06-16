@@ -1,0 +1,60 @@
+name: Docs
+
+# Build the MkDocs site and publish it to GitHub Pages on every push to main.
+# Reuses `make docs-build` (copies backend/openapi.json into docs/reference/ for the
+# Swagger API page, then `mkdocs build --strict`) so the hosted site matches CI exactly.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Least-privilege tokens the Pages deploy needs.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One in-flight Pages deploy at a time; don't cancel a running publish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: build & deploy to Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync docs dependencies
+        working-directory: backend
+        run: uv sync --frozen --group docs
+
+      - name: Build docs (mkdocs --strict)
+        working-directory: backend
+        run: make docs-build
+
+      - name: Disable Jekyll
+        run: touch site/.nojekyll
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        with:
+          enablement: true
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - name: Deploy to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
